@@ -24,6 +24,7 @@ export async function POST(request: Request) {
     const partialMatches = mockGuests.filter((guest) => normalize(guest.guestName).includes(searchName));
     const suggestions = [...new Set(partialMatches.map((guest) => guest.guestName))];
     if (suggestions.length === 1) return NextResponse.json({ status: "suggestion", suggestedName: suggestions[0] }, { headers: { "Cache-Control": "no-store" } });
+    if (suggestions.length > 1) return NextResponse.json({ status: "ambiguous", message: "More than one invitation matches. Please enter your full name or invitation code." }, { headers: { "Cache-Control": "no-store" } });
   }
   return NextResponse.json({ status: "notFound", message: "We couldn't find your invitation. Please check the spelling or contact the wedding organizers." }, { headers: { "Cache-Control": "no-store" } });
 }
